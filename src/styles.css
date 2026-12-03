@@ -1,0 +1,535 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-brand-emerald: var(--brand-emerald);
+  --color-brand-mint: var(--brand-mint);
+  --color-brand-mint-pale: var(--brand-mint-pale);
+  --color-brand-amber: var(--brand-amber);
+  --color-brand-coral: var(--brand-coral);
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-lavender: var(--brand-lavender);
+  --color-forest-elevated: var(--forest-elevated);
+  --color-forest-recessed: var(--forest-recessed);
+  --color-category-billing: var(--category-billing);
+  --color-category-technical: var(--category-technical);
+  --color-category-account: var(--category-account);
+  --color-category-product: var(--category-product);
+  --color-category-service: var(--category-service);
+  --color-status-open: var(--status-open);
+  --color-status-progress: var(--status-progress);
+  --color-status-resolved: var(--status-resolved);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.5rem;
+
+  /* Base Obsidian Black (#070908) + Dark Neutral Surfaces */
+  --background: #070908;
+  --sidebar: #0d120f;
+  --card: #121915;
+  --forest-recessed: #0a0f0c;
+  --input: #0a0f0c;
+
+  /* 20% Secondary Surfaces & Subtle Borders */
+  --forest-elevated: #1a241e;
+  --popover: #1a241e;
+  --secondary: #1a241e;
+  --muted: #1a241e;
+  --border: #26342c;
+
+  /* Typography Ink */
+  --foreground: #f1f5f2;
+  --card-foreground: #f1f5f2;
+  --popover-foreground: #f1f5f2;
+  --secondary-foreground: #f1f5f2;
+  --muted-foreground: #89978e;
+
+  /* 10% Accents & Semantic Indicators */
+  --brand-emerald: #239b68;
+  --brand-mint: #70d5a5;
+  --brand-mint-pale: #b3e9cd;
+  --brand-amber: #c98f3d;
+  --brand-coral: #cf6b5f;
+  --brand-teal: #2e8f8b;
+  --brand-lavender: #8c84b8;
+
+  --primary: #239b68;
+  --primary-foreground: #080b09;
+  --accent: #1a241e;
+  --accent-foreground: #f1f5f2;
+  --destructive: #cf6b5f;
+  --destructive-foreground: #f1f5f2;
+  --ring: #239b68;
+
+  /* Data Visualization Palette */
+  --chart-1: #c98f3d;
+  --chart-2: #2e8f8b;
+  --chart-3: #239b68;
+  --chart-4: #8c84b8;
+  --chart-5: #70d5a5;
+
+  --category-billing: #c98f3d;
+  --category-technical: #2e8f8b;
+  --category-account: #239b68;
+  --category-product: #8c84b8;
+  --category-service: #70d5a5;
+
+  /* Semantic Ticket Statuses */
+  --status-resolved: #239b68;
+  --status-progress: #c98f3d;
+  --status-open: #cf6b5f;
+
+  --sidebar-foreground: #f1f5f2;
+  --sidebar-primary: #239b68;
+  --sidebar-primary-foreground: #080b09;
+  --sidebar-accent: #1a241e;
+  --sidebar-accent-foreground: #f1f5f2;
+  --sidebar-border: #26342c;
+  --sidebar-ring: #239b68;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #070908;
+  --sidebar: #0d120f;
+  --card: #121915;
+  --forest-recessed: #0a0f0c;
+  --input: #0a0f0c;
+  --forest-elevated: #1a241e;
+  --popover: #1a241e;
+  --secondary: #1a241e;
+  --muted: #1a241e;
+  --border: #26342c;
+  --foreground: #f1f5f2;
+  --card-foreground: #f1f5f2;
+  --popover-foreground: #f1f5f2;
+  --secondary-foreground: #f1f5f2;
+  --muted-foreground: #89978e;
+  --brand-emerald: #239b68;
+  --brand-mint: #70d5a5;
+  --brand-mint-pale: #b3e9cd;
+  --brand-amber: #c98f3d;
+  --brand-coral: #cf6b5f;
+  --brand-teal: #2e8f8b;
+  --brand-lavender: #8c84b8;
+  --primary: #239b68;
+  --primary-foreground: #080b09;
+  --accent: #1a241e;
+  --accent-foreground: #f1f5f2;
+  --destructive: #cf6b5f;
+  --destructive-foreground: #f1f5f2;
+  --ring: #239b68;
+  --chart-1: #c98f3d;
+  --chart-2: #2e8f8b;
+  --chart-3: #239b68;
+  --chart-4: #8c84b8;
+  --chart-5: #70d5a5;
+  --category-billing: #c98f3d;
+  --category-technical: #2e8f8b;
+  --category-account: #239b68;
+  --category-product: #8c84b8;
+  --category-service: #70d5a5;
+  --status-resolved: #239b68;
+  --status-progress: #c98f3d;
+  --status-open: #cf6b5f;
+  --sidebar-foreground: #f1f5f2;
+  --sidebar-primary: #239b68;
+  --sidebar-primary-foreground: #080b09;
+  --sidebar-accent: #1a241e;
+  --sidebar-accent-foreground: #f1f5f2;
+  --sidebar-border: #26342c;
+  --sidebar-ring: #239b68;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    background: var(--background);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Ambient Obsidian (#070908) + Acid Lime (#A5D936 / #36A96F) + Smoky Violet (#8972B5 / #A99ACB) backdrop */
+.qs-ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  /* Wide, soft peripheral wash + #101411 to #070908 dark obsidian center */
+  background:
+    radial-gradient(
+      ellipse 42% 72% at 12% 38%,
+      rgba(165, 217, 54, 0.14) 0%,
+      rgba(54, 169, 111, 0.09) 42%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 42% 72% at 92% 44%,
+      rgba(137, 114, 181, 0.16) 0%,
+      rgba(169, 154, 203, 0.1) 42%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 48% 66% at 52% 48%,
+      rgba(16, 20, 17, 0.45) 0%,
+      rgba(7, 9, 8, 0.94) 55%,
+      #070908 100%
+    );
+}
+
+.qs-ambient-backdrop::before,
+.qs-ambient-backdrop::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  border-radius: 9999px;
+}
+
+/* Left ambient bloom: acid-olive / lime (#A5D936) with emerald undertone (#36A96F) */
+.qs-ambient-backdrop::before {
+  top: 4%;
+  left: -14%;
+  width: clamp(360px, 48vw, 660px);
+  height: clamp(460px, 82vh, 900px);
+  background: radial-gradient(
+    circle at 44% 42%,
+    rgba(165, 217, 54, 0.36) 0%,
+    rgba(54, 169, 111, 0.24) 40%,
+    rgba(16, 20, 17, 0.08) 70%,
+    transparent 95%
+  );
+  filter: blur(95px);
+}
+
+/* Right ambient bloom: smoky violet (#8972B5) with dusty lavender (#A99ACB) */
+.qs-ambient-backdrop::after {
+  top: 6%;
+  right: -12%;
+  width: clamp(360px, 46vw, 680px);
+  height: clamp(460px, 82vh, 900px);
+  background: radial-gradient(
+    circle at 56% 45%,
+    rgba(137, 114, 181, 0.4) 0%,
+    rgba(169, 154, 203, 0.25) 42%,
+    rgba(16, 20, 17, 0.08) 70%,
+    transparent 95%
+  );
+  filter: blur(100px);
+}
+
+@media (min-width: 1024px) {
+  /* Place left bloom right along the sidebar-to-workspace boundary so it glows visibly on desktop */
+  .qs-ambient-backdrop {
+    background:
+      radial-gradient(
+        ellipse 36% 74% at 24% 38%,
+        rgba(165, 217, 54, 0.14) 0%,
+        rgba(54, 169, 111, 0.09) 42%,
+        transparent 75%
+      ),
+      radial-gradient(
+        ellipse 38% 74% at 94% 44%,
+        rgba(137, 114, 181, 0.16) 0%,
+        rgba(169, 154, 203, 0.1) 42%,
+        transparent 75%
+      ),
+      radial-gradient(
+        ellipse 44% 68% at 56% 48%,
+        rgba(16, 20, 17, 0.45) 0%,
+        rgba(7, 9, 8, 0.94) 55%,
+        #070908 100%
+      );
+  }
+
+  .qs-ambient-backdrop::before {
+    left: 150px;
+    width: clamp(420px, 36vw, 620px);
+  }
+
+  .qs-ambient-backdrop::after {
+    right: -7%;
+  }
+}
+
+/* Enterprise Dark Forest Charcoal Card (#121915) with crisp 1px border & restrained shadow */
+@utility qs-panel {
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  box-shadow:
+    0 4px 16px -4px rgba(0, 0, 0, 0.45),
+    0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* Interactive KPI card with gentle elevation & subtle mint/emerald border shift on hover */
+@utility qs-panel-interactive {
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  box-shadow:
+    0 4px 16px -4px rgba(0, 0, 0, 0.45),
+    0 1px 2px rgba(0, 0, 0, 0.25);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+
+  &:hover {
+    border-color: rgba(112, 213, 165, 0.34);
+    background-color: #151e19;
+    box-shadow:
+      0 10px 24px -6px rgba(0, 0, 0, 0.55),
+      0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* Inset controls (#0A0F0C) with clean 1px border */
+@utility qs-recessed {
+  border: 1px solid var(--border);
+  background-color: var(--forest-recessed);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+
+  &:hover {
+    border-color: #33453a;
+  }
+
+  &:focus-visible,
+  &:focus-within {
+    border-color: var(--brand-emerald);
+    box-shadow:
+      inset 0 1px 2px rgba(0, 0, 0, 0.4),
+      0 0 0 2px rgba(35, 155, 104, 0.22);
+  }
+}
+
+/* Secondary Button: Deep Olive Charcoal (#1A241E) with subtle border & mint hover */
+@utility qs-btn-secondary {
+  border: 1px solid var(--border);
+  background-color: var(--forest-elevated);
+  color: var(--foreground);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+
+  &:hover {
+    border-color: rgba(112, 213, 165, 0.35);
+    background-color: #212e26;
+    color: var(--brand-mint-pale);
+  }
+}
+
+/* Primary Button: Muted Emerald (#239B68) with high-contrast dark obsidian text */
+@utility qs-btn-primary {
+  border: 1px solid rgba(112, 213, 165, 0.4);
+  background-color: var(--brand-emerald);
+  color: #080b09;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+
+  &:hover {
+    border-color: var(--brand-mint);
+    background-color: #2ab077;
+  }
+}
+
+@utility qs-nav-link {
+  border: 1px solid transparent;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+/* Selected navigation: subtle emerald highlight */
+@utility qs-nav-link-active {
+  border-color: rgba(35, 155, 104, 0.32);
+  background-color: rgba(35, 155, 104, 0.12);
+  color: var(--foreground);
+}
+
+@utility qs-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+/* Semantic status pills: Open = Dusty Coral, In Progress = Muted Amber, Resolved = Emerald */
+@utility qs-status-open {
+  border-color: rgba(207, 107, 95, 0.35);
+  background-color: rgba(207, 107, 95, 0.12);
+  color: #e68c81;
+}
+
+@utility qs-status-progress {
+  border-color: rgba(201, 143, 61, 0.35);
+  background-color: rgba(201, 143, 61, 0.12);
+  color: #e0aa5c;
+}
+
+@utility qs-status-resolved {
+  border-color: rgba(35, 155, 104, 0.35);
+  background-color: rgba(35, 155, 104, 0.13);
+  color: var(--brand-mint);
+}
+
+/* Category pills */
+@utility qs-category-billing {
+  border-color: rgba(201, 143, 61, 0.35);
+  background-color: rgba(201, 143, 61, 0.12);
+  color: #e0aa5c;
+}
+
+@utility qs-category-technical {
+  border-color: rgba(46, 143, 139, 0.35);
+  background-color: rgba(46, 143, 139, 0.13);
+  color: #66c2be;
+}
+
+@utility qs-category-account {
+  border-color: rgba(35, 155, 104, 0.35);
+  background-color: rgba(35, 155, 104, 0.13);
+  color: var(--brand-mint);
+}
+
+@utility qs-category-product {
+  border-color: rgba(140, 132, 184, 0.35);
+  background-color: rgba(140, 132, 184, 0.13);
+  color: #b5aee0;
+}
+
+@utility qs-category-service {
+  border-color: rgba(112, 213, 165, 0.35);
+  background-color: rgba(112, 213, 165, 0.12);
+  color: var(--brand-mint-pale);
+}
+
+@utility qs-icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background-color: var(--forest-elevated);
+}
+
+@utility qs-icon-emerald {
+  border-color: rgba(35, 155, 104, 0.32);
+  background-color: rgba(35, 155, 104, 0.12);
+  color: var(--brand-mint);
+}
+
+@utility qs-icon-amber {
+  border-color: rgba(201, 143, 61, 0.32);
+  background-color: rgba(201, 143, 61, 0.12);
+  color: #e0aa5c;
+}
+
+@utility qs-icon-coral {
+  border-color: rgba(207, 107, 95, 0.32);
+  background-color: rgba(207, 107, 95, 0.12);
+  color: #e68c81;
+}
+
+@utility qs-icon-teal {
+  border-color: rgba(46, 143, 139, 0.32);
+  background-color: rgba(46, 143, 139, 0.12);
+  color: #70d5a5;
+}
+
+.qs-sparkline path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.85;
+}
+
+.qs-chart-tooltip .recharts-default-tooltip {
+  border: 1px solid var(--border) !important;
+  border-radius: 0.5rem;
+  background-color: var(--popover) !important;
+  color: var(--foreground);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
